@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhur Electricals — Consultants & Engineers · Precision Power Infrastructure (Est. 1999)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- PDF.js for 1-Click True Circular Photo Extraction from Madhur Electricals Profile 1 (1).pdf -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['-apple-system', 'BlinkMacSystemFont', 'Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        apple: {
+                            canvas: '#F5F5F7',
+                            white: '#FFFFFF',
+                            ink: '#1D1D1F',
+                            muted: '#6E6E73',
+                            subtle: '#86868B',
+                            blue: '#0071E3',
+                            blueHover: '#0077ED',
+                            blueLight: '#E8F2FF',
+                            obsidian: '#0D0D0F',
+                            darkCard: '#161618',
+                            darkElevated: '#1D1D1F',
+                            emerald: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="selection:bg-apple-blue selection:text-white">
+
+    <!-- =================================================================
+         SUBTLE APPLE ANNOUNCEMENT RIBBON (1-Click PDF Circular Photo Sync)
+    ================================================================== -->
+    <div class="bg-apple-ink text-white/90 text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 rounded-full bg-apple-emerald animate-pulse"></span>
+                <span id="pdfStatusHeaderText" class="text-[11px] sm:text-xs text-white/85">
+                    Circular photo lenses are calibrated for all 14 round cutouts in <strong class="text-white font-medium">Madhur Electricals Profile 1 (1).pdf</strong>.
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label class="cursor-pointer text-amber-300 hover:text-amber-200 font-medium text-[11px] sm:text-xs inline-flex items-center transition">
+                    <i class="fa-solid fa-circle-nodes mr-1.5"></i>
+                    <span>Sync PDF Circular Photos</span>
+                    <input type="file" accept="application/pdf" onchange="extractPhotosFromPDF(event)" class="hidden">
+                </label>
+                <span class="text-white/25">|</span>
+                <button onclick="openDownloadModal()" class="text-sky-400 hover:text-sky-300 font-medium text-[11px] sm:text-xs inline-flex items-center transition">
+                    <span>Download 3 Files</span>
+                    <i class="fa-solid fa-chevron-right ml-1 text-[9px]"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         FROSTED GLASS STICKY APPLE NAVIGATION BAR (54px)
+    ================================================================== -->
+    <header class="sticky top-0 z-40 apple-glass-nav">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            
+            <!-- Left: Minimal Circular Brand Emblem -->
+            <a href="#overview" class="flex items-center space-x-2.5 group">
+                <div class="w-8 h-8 rounded-full bg-apple-ink text-white flex items-center justify-center font-display font-bold text-xs tracking-tight group-hover:bg-apple-blue transition">
+                    ME
+                </div>
+                <div class="flex items-baseline space-x-2">
+                    <span class="font-display font-semibold text-sm sm:text-base tracking-tight text-apple-ink">Madhur Electricals</span>
+                    <span class="hidden sm:inline-block text-[11px] text-apple-muted font-normal">Est. 1999</span>
+                </div>
+            </a>
+
+            <!-- Center: Clean Apple Links -->
+            <nav class="hidden lg:flex items-center space-x-7 text-xs font-medium text-apple-ink/80">
+                <a href="#overview" class="hover:text-apple-blue transition">Overview</a>
+                <a href="#leadership" class="hover:text-apple-blue transition">Leadership</a>
+                <a href="#expertise" class="hover:text-apple-blue transition">Expertise</a>
+                <a href="#workforce" class="hover:text-apple-blue transition">Workforce</a>
+                <a href="#test-lab" class="hover:text-apple-blue transition">Test Lab</a>
+                <a href="#gallery" class="hover:text-apple-blue transition">Circular Gallery</a>
+                <a href="#clients" class="hover:text-apple-blue transition">Clients</a>
+                <a href="#contact" class="hover:text-apple-blue transition">Contact</a>
+            </nav>
+
+            <!-- Right: Pill CTAs -->
+            <div class="flex items-center space-x-2">
+                <button onclick="openPhotoSyncModal()" class="hidden sm:inline-flex items-center px-3.5 py-1.5 btn-apple-secondary text-xs">
+                    <i class="fa-regular fa-circle-dot text-apple-blue mr-1.5"></i>
+                    <span>Load PDF Photos</span>
+                </button>
+                <button onclick="openDownloadModal()" class="inline-flex items-center px-3.5 py-1.5 btn-apple-blue text-xs">
+                    <i class="fa-solid fa-arrow-down-to-bracket mr-1.5 text-[11px]"></i>
+                    <span>Download 3 Files</span>
+                </button>
+                <button onclick="toggleMobileDrawer()" aria-label="Toggle Menu" class="lg:hidden w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-apple-ink">
+                    <i id="mobileDrawerIcon" class="fa-solid fa-bars text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Minimal Drawer -->
+        <div id="mobileDrawer" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-b border-black/10 px-6 py-5 space-y-3 text-sm font-medium text-apple-ink">
+            <div class="grid grid-cols-2 gap-2">
+                <a href="#overview" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">Overview</a>
+                <a href="#leadership" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">Leadership</a>
+                <a href="#expertise" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">Expertise (06)</a>
+                <a href="#workforce" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">62 Workforce</a>
+                <a href="#test-lab" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">25 Test Kits</a>
+                <a href="#gallery" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">14 Circular Photos</a>
+                <a href="#clients" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">28 Clients</a>
+                <a href="#contact" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl hover:bg-apple-canvas">Contact & Licenses</a>
+            </div>
+            <div class="pt-2 border-t border-black/10 flex gap-2">
+                <button onclick="openPhotoSyncModal(); toggleMobileDrawer();" class="flex-1 py-2.5 btn-apple-secondary text-xs">Sync PDF Photos</button>
+                <button onclick="openDownloadModal(); toggleMobileDrawer();" class="flex-1 py-2.5 btn-apple-blue text-xs">Download 3 Files</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         SECTION 01: CENTERED APPLE HERO + ORBITAL CIRCULAR PHOTO SHOWCASE
+    ================================================================== -->
+    <section id="overview" class="pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 bg-gradient-to-b from-white via-apple-canvas to-apple-canvas border-b border-black/5">
+        <div class="max-w-5xl mx-auto text-center">
+
+            <!-- Eyebrow Pill -->
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white border border-black/10 shadow-sm text-xs font-medium text-apple-ink mb-6">
+                <span class="w-2 h-2 rounded-full bg-apple-blue"></span>
+                <span>Powering Progress Since 1999</span>
+                <span class="text-apple-subtle">·</span>
+                <span class="text-apple-muted">Consultants & Engineers · Nashik</span>
+            </div>
+
+            <!-- Monumental Apple Display Headline -->
+            <h1 class="hero-headline text-apple-ink max-w-4xl mx-auto">
+                Precision engineering for critical power infrastructure.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-6 text-base sm:text-xl text-apple-muted max-w-2xl mx-auto font-normal leading-relaxed">
+                From <strong class="text-apple-ink font-medium">440V indoor switchgear</strong> to <strong class="text-apple-ink font-medium">220kV Extra High Voltage substations</strong>. Erection, testing, commissioning, IEC 61850 protection schemes, and 24/7 operation & maintenance.
+            </p>
+
+            <!-- Primary Apple Pill CTAs -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href="#expertise" class="px-7 py-3.5 btn-apple-blue text-sm">
+                    Explore Capabilities
+                </a>
+                <label class="cursor-pointer px-6 py-3.5 btn-apple-outline text-sm inline-flex items-center shadow-sm">
+                    <i class="fa-solid fa-file-pdf text-apple-blue mr-2"></i>
+                    <span>Sync Brochure PDF Photos</span>
+                    <input type="file" accept="application/pdf" onchange="extractPhotosFromPDF(event)" class="hidden">
+                </label>
+                <button onclick="openDownloadModal()" class="px-6 py-3.5 btn-apple-secondary text-sm inline-flex items-center">
+                    <i class="fa-solid fa-code mr-2 text-xs text-apple-muted"></i>
+                    <span>Download 3 Website Files</span>
+                </button>
+            </div>
+
+            <!-- ORBITAL CIRCULAR PHOTO SHOWCASE (5 Circular Cutouts from the PDF) -->
+            <div class="mt-14 sm:mt-16 relative">
+                <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7 lg:gap-9">
+
+                    <!-- Circle 1: Page 4 Outdoor 220kV Switchyard (Photo 3) -->
+                    <div onclick="openLightbox(3)" class="group cursor-pointer flex flex-col items-center">
+                        <div class="circular-lens w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="3" src="" alt="220kV Outdoor Switchyard Testing" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="mt-3 text-xs font-semibold text-apple-ink group-hover:text-apple-blue transition">220kV Switchyards</span>
+                        <span class="text-[11px] text-apple-muted">Page 4 Cutout</span>
+                    </div>
+
+                    <!-- Circle 2: Page 6 ABB SSC600 Single Line Diagram HMI (Photo 8) -->
+                    <div onclick="openLightbox(8)" class="group cursor-pointer flex flex-col items-center sm:-translate-y-4">
+                        <div class="circular-lens w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="8" src="" alt="ABB SSC600 Smart Substation HMI" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="mt-3 text-xs font-semibold text-apple-ink group-hover:text-apple-blue transition">IEC 61850 & SCADA</span>
+                        <span class="text-[11px] text-apple-muted">Page 6 Cutout</span>
+                    </div>
+
+                    <!-- Circle 3 (Center Hero Focal Circle): Page 5 2-Engineer Relay Testing Team (Photo 6) -->
+                    <div onclick="openLightbox(6)" class="group cursor-pointer flex flex-col items-center sm:-translate-y-8">
+                        <div class="circular-lens w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 ring-4 ring-apple-blue/15">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="6" src="" alt="On-Site Protection Relay Testing Engineers" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="mt-3 inline-flex items-center px-3 py-0.5 rounded-full bg-apple-blueLight text-apple-blue text-xs font-semibold">
+                            Protection Relay Testing · Page 5
+                        </span>
+                    </div>
+
+                    <!-- Circle 4: Page 9 Switchgear R-Y-B Busbar Chamber (Photo 13) -->
+                    <div onclick="openLightbox(13)" class="group cursor-pointer flex flex-col items-center sm:-translate-y-4">
+                        <div class="circular-lens w-36 h-36 sm:w-44 sm:h-44 lg:w-52 lg:h-52">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="13" src="" alt="Switchgear R-Y-B Busbar & Diagnostics" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="mt-3 text-xs font-semibold text-apple-ink group-hover:text-apple-blue transition">HT & LT Switchgear</span>
+                        <span class="text-[11px] text-apple-muted">Page 9 Cutout</span>
+                    </div>
+
+                    <!-- Circle 5: Page 7 35kV High-Voltage Dielectric Test Setup (Photo 12) -->
+                    <div onclick="openLightbox(12)" class="group cursor-pointer flex flex-col items-center">
+                        <div class="circular-lens w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="12" src="" alt="35kV High-Voltage Dielectric Testing" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="mt-3 text-xs font-semibold text-apple-ink group-hover:text-apple-blue transition">35kV HV Diagnostics</span>
+                        <span class="text-[11px] text-apple-muted">Page 7 Cutout</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Minimalist 4-Metric Apple Spec Strip -->
+            <div class="mt-14 max-w-4xl mx-auto bento-card px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+                <div>
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-apple-ink tracking-tight">440V–220kV</div>
+                    <div class="text-xs text-apple-muted mt-1">Voltage Spectrum</div>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-apple-ink tracking-tight">62+</div>
+                    <div class="text-xs text-apple-muted mt-1">Engineers & Technicians</div>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-apple-ink tracking-tight">25 Kits</div>
+                    <div class="text-xs text-apple-muted mt-1">43 Calibrated Instruments</div>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-apple-blue tracking-tight">24/7 O&M</div>
+                    <div class="text-xs text-apple-muted mt-1">132kV & 220kV Substations</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 02: LEADERSHIP & VISION BENTO (Circular Portrait of MD Prakash Patil)
+    ================================================================== -->
+    <section id="leadership" class="py-20 sm:py-28 px-4 sm:px-6 bg-white border-b border-black/5">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Section Heading -->
+            <div class="max-w-3xl mb-14">
+                <p class="text-sm font-semibold text-apple-blue tracking-tight">Leadership & Philosophy</p>
+                <h2 class="section-headline text-apple-ink mt-2">
+                    Over two decades of uncompromising electrical excellence.
+                </h2>
+            </div>
+
+            <!-- 2-Column Apple Bento Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+                <!-- LEFT BENTO (7 Cols): Managing Director Prakash Patil Circular Portrait & Message -->
+                <div class="lg:col-span-7 bento-card p-8 sm:p-10 flex flex-col justify-between bg-apple-canvas/60">
+                    <div>
+                        <div class="flex flex-col sm:flex-row items-center sm:items-center gap-7 pb-8 border-b border-black/10">
+                            <!-- Strict 1:1 Circular Cutout Portrait (Page 2 Top Circle) -->
+                            <div onclick="openLightbox(0)" class="circular-lens w-40 h-40 sm:w-44 sm:h-44 cursor-pointer" title="Click to inspect or fine-tune circular crop">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="0" src="" alt="Prakash Patil - Managing Director" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <span class="inline-block px-3 py-1 rounded-full bg-apple-blueLight text-apple-blue text-xs font-semibold">
+                                    A Message from Our Managing Director
+                                </span>
+                                <h3 class="font-display font-bold text-2xl sm:text-3xl text-apple-ink mt-2 tracking-tight">
+                                    Prakash Patil
+                                </h3>
+                                <p class="text-sm text-apple-muted mt-0.5">
+                                    Managing Director, Madhur Electricals · Nashik
+                                </p>
+                                <button onclick="openLightbox(0)" class="mt-3 text-xs font-medium text-apple-blue hover:underline inline-flex items-center">
+                                    <span>Inspect Page 2 Circular Portrait</span>
+                                    <i class="fa-solid fa-chevron-right ml-1 text-[9px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Verbatim Quote from Brochure Page 2 -->
+                        <blockquote class="mt-8 text-base sm:text-lg text-apple-ink leading-relaxed font-normal">
+                            “For over two decades, Madhur Electricals has been dedicated to powering your success by ensuring the absolute safety and reliability of your electrical infrastructure. We are more than just a service provider; we are your dedicated partners in electrical excellence, committed to delivering precise testing, expert maintenance, and trusted consulting. Thank you for relying on our expertise to keep your critical systems robust and compliant.”
+                        </blockquote>
+                    </div>
+
+                    <!-- Core Focus & Commitment Pills -->
+                    <div class="mt-8 pt-6 border-t border-black/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-white border border-black/5">
+                            <div class="text-xs font-semibold text-apple-blue uppercase tracking-wider">Core Focus</div>
+                            <p class="text-xs sm:text-sm text-apple-ink mt-1 leading-relaxed">
+                                Ensuring optimal performance, safety, and reliability of critical electrical infrastructure.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-black/5">
+                            <div class="text-xs font-semibold text-apple-emerald uppercase tracking-wider">Commitment</div>
+                            <p class="text-xs sm:text-sm text-apple-ink mt-1 leading-relaxed">
+                                Providing informed solutions, technical guidance, and reliable execution while upholding the highest standards of safety and quality.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT BENTO (5 Cols): Vision Statement + 6 Core Values + Secondary Circular Cutout -->
+                <div class="lg:col-span-5 flex flex-col gap-7">
+
+                    <!-- Vision Card -->
+                    <div class="bento-card p-8 bg-apple-ink text-white flex-1 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-semibold text-sky-400 uppercase tracking-wider">Our Vision · Page 1</span>
+                                <h3 class="font-display font-bold text-xl text-white mt-1">Pioneering Serviceability, Ensuring Reliability.</h3>
+                            </div>
+                            <!-- Page 2 Bottom Circular Cutout -->
+                            <div onclick="openLightbox(1)" class="circular-lens circular-lens-dark w-20 h-20 cursor-pointer" title="Page 2 Control Panel Cutout">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="1" src="" alt="Control Panel Annunciator" class="pdf-photo-el">
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mt-5 text-sm sm:text-base text-white/85 leading-relaxed font-normal">
+                            “To pioneer the safe and sustainable advancement of power infrastructure through our expertise in HT & LT switchgear services, ensuring uncompromising safety, environmental responsibility, and operational excellence for a brighter, more sustainable future.”
+                        </p>
+                    </div>
+
+                    <!-- 6 Core Values Card -->
+                    <div class="bento-card p-7 sm:p-8">
+                        <div class="text-xs font-semibold text-apple-muted uppercase tracking-wider mb-4">
+                            Six Core Values · Brochure Page 1
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm font-semibold text-apple-ink">
+                            <div class="p-3 rounded-2xl bg-apple-canvas flex items-center space-x-2.5">
+                                <span class="w-2 h-2 rounded-full bg-apple-blue shrink-0"></span>
+                                <span>Passionate with a Great Attitude</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-apple-canvas flex items-center space-x-2.5">
+                                <span class="w-2 h-2 rounded-full bg-apple-blue shrink-0"></span>
+                                <span>Be a Problem-Solver</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-apple-canvas flex items-center space-x-2.5">
+                                <span class="w-2 h-2 rounded-full bg-apple-blue shrink-0"></span>
+                                <span>Be Knowledgeable</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-apple-canvas flex items-center space-x-2.5">
+                                <span class="w-2 h-2 rounded-full bg-apple-blue shrink-0"></span>
+                                <span>Be Service-Hearted</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-apple-canvas flex items-center space-x-2.5">
+                                <span class="w-2 h-2 rounded-full bg-apple-blue shrink-0"></span>
+                                <span>Strive for Excellence</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-apple-canvas flex items-center space-x-2.5">
+                                <span class="w-2 h-2 rounded-full bg-apple-emerald shrink-0"></span>
+                                <span>Uncompromising Integrity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Clean Apple OEM Compatibility Strip (All 13 Switchgear & Relay OEMs from Pages 2 & 4) -->
+            <div class="mt-8 bento-card px-7 py-5 flex flex-wrap items-center justify-between gap-4 bg-apple-canvas/50">
+                <span class="text-xs font-semibold text-apple-muted">
+                    Multi-OEM Switchgear & Relay Expertise
+                </span>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-apple-ink">
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">SIEMENS</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">ABB</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">SCHNEIDER ELECTRIC</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">L&T</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">CGL</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">BHEL</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">JYOTI</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">ALSTOM</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">AREVA</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">GE</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">ENGLISH ELECTRIC</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">EASUN REYROLLE</span>
+                    <span class="px-3 py-1 rounded-full bg-white border border-black/5">ASHIDA</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 03: CORE EXPERTISE — APPLE SEGMENTED FILTER + CIRCULAR LENS BENTO CARDS
+    ================================================================== -->
+    <section id="expertise" class="py-20 sm:py-28 px-4 sm:px-6 bg-apple-canvas border-b border-black/5">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Header & Segmented Pill Control -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-apple-blue tracking-tight">Core Engineering Expertise · Pages 3–6</p>
+                    <h2 class="section-headline text-apple-ink mt-2">
+                        Six specialized divisions. Built around circular precision.
+                    </h2>
+                </div>
+
+                <!-- Apple Segmented Filter Bar -->
+                <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-black/5 self-start md:self-auto">
+                    <button onclick="filterExpertise('all')" data-exp-btn="all" class="exp-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-apple-ink shadow-sm transition">All Services</button>
+                    <button onclick="filterExpertise('substations')" data-exp-btn="substations" class="exp-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">Substations</button>
+                    <button onclick="filterExpertise('protection')" data-exp-btn="protection" class="exp-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">Protection & Relays</button>
+                    <button onclick="filterExpertise('ehv')" data-exp-btn="ehv" class="exp-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">24/7 EHV O&M</button>
+                    <button onclick="filterExpertise('manpower')" data-exp-btn="manpower" class="exp-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">Manpower & FAT</button>
+                </div>
+            </div>
+
+            <!-- 6 Bento Cards with 132px Circular Photo Medallions -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- 01. Outdoor Substation Testing & Commissioning (Circular Photo: p4_outdoor / id 3) -->
+                <div data-exp-card="substations" class="bento-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div onclick="openLightbox(3)" class="circular-lens w-28 h-28 sm:w-32 sm:h-32 cursor-pointer" title="Click to inspect Page 4 Top Circular Photo">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="3" src="" alt="Outdoor EHV Switchyard Testing" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-apple-canvas text-apple-ink font-mono text-[11px] font-semibold">01 · Outdoor</span>
+                                <div class="text-xs text-apple-muted mt-1">440V to 220kV</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-apple-ink tracking-tight">
+                            Outdoor Substation Testing & Commissioning
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                            Comprehensive erection, testing, commissioning, and preventive/breakdown maintenance for outdoor switchyard assets.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-black/5 space-y-2.5 text-xs sm:text-sm text-apple-ink">
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Circuit breakers (SF6, VCB, OCB), Lightning arresters & Isolators</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Current Transformers (CT) & Potential Transformers (PT)</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Power Transformers diagnostic testing & commissioning</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Control & Relay Panels (CRP), RTCC panels, Battery & Charger</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs">
+                        <span class="text-apple-muted">Page 4 Top Circle</span>
+                        <button onclick="openLightbox(3)" class="text-apple-blue font-semibold hover:underline">Inspect Cutout →</button>
+                    </div>
+                </div>
+
+                <!-- 02. Indoor Substation & Switchgear Services (Circular Photo: p4_indoor / id 4) -->
+                <div data-exp-card="substations" class="bento-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div onclick="openLightbox(4)" class="circular-lens w-28 h-28 sm:w-32 sm:h-32 cursor-pointer" title="Click to inspect Page 4 Middle Circular Photo">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="4" src="" alt="Indoor HT/LT Switchgear Lineup" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-apple-canvas text-apple-ink font-mono text-[11px] font-semibold">02 · Indoor</span>
+                                <div class="text-xs text-apple-muted mt-1">HT & LT Switchgear</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-apple-ink tracking-tight">
+                            Indoor Substation & Switchgear Retrofitting
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                            Retrofitting, revamping, overhauling, servicing, and after-sales maintenance across all major MV/LT switchgear makes.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-black/5 space-y-2.5 text-xs sm:text-sm text-apple-ink">
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>HT/LT Switchgear (ACB, VCB, SF6, RMU, MV Panels) & HT/LT Cables</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Distribution Transformers testing & preventive maintenance</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>MCC, PCC, APFC, PDB, LDB, DCDB, Battery & Battery Charger</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Siemens, ABB, Schneider Electric, L&T, CGL, BHEL & Jyoti</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs">
+                        <span class="text-apple-muted">Page 4 Middle Circle</span>
+                        <button onclick="openLightbox(4)" class="text-apple-blue font-semibold hover:underline">Inspect Cutout →</button>
+                    </div>
+                </div>
+
+                <!-- 03. Protection Relay Testing & IEC 61850 (Circular Photo: p4_relay / id 5) -->
+                <div data-exp-card="protection" class="bento-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div onclick="openLightbox(5)" class="circular-lens w-28 h-28 sm:w-32 sm:h-32 cursor-pointer" title="Click to inspect Page 4 Bottom Circular Photo">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="5" src="" alt="Secondary Injection Relay Testing Setup" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-apple-blueLight text-apple-blue font-mono text-[11px] font-semibold">03 · IEC 61850</span>
+                                <div class="text-xs text-apple-muted mt-1">GOOSE & MODBUS</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-apple-ink tracking-tight">
+                            Protection Relay Testing & IEC 61850 Engineering
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                            Programming, testing, commissioning, troubleshooting, repairing, and disturbance record analysis for all relay types.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-black/5 space-y-2.5 text-xs sm:text-sm text-apple-ink">
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Electromechanical, static & numerical relay testing by secondary injection</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Auxiliary relays pick-up/drop-off & tripping by primary injection</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>IEC 61850 engineering (GOOSE, MODBUS) & Disturbance Record analysis</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>English Electric, Alstom, Areva, Schneider, ABB, Siemens, Jyoti, Easun Reyrolle, Ashida, GE</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs">
+                        <span class="text-apple-muted">Page 4 Bottom Circle</span>
+                        <button onclick="openLightbox(5)" class="text-apple-blue font-semibold hover:underline">Inspect Cutout →</button>
+                    </div>
+                </div>
+
+                <!-- 04. Advanced Protection Schemes (Circular Photo: p3_scheme / id 2) -->
+                <div data-exp-card="protection" class="bento-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div onclick="openLightbox(2)" class="circular-lens w-28 h-28 sm:w-32 sm:h-32 cursor-pointer" title="Click to inspect Page 3 Circular Photo">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="2" src="" alt="Protection Scheme Engineering" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-apple-canvas text-apple-ink font-mono text-[11px] font-semibold">04 · Schemes</span>
+                                <div class="text-xs text-apple-muted mt-1">FBT & Differential</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-apple-ink tracking-tight">
+                            Advanced Protection & Bus Transfer Schemes
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                            End-to-end commissioning and stability verification for complex substation and generator protection schemes.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-black/5 space-y-2.5 text-xs sm:text-sm text-apple-ink">
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Restricted Earth Fault (REF) & Transformer/Generator Differential protection</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Busbar differential protection & Reverse blocking scheme commissioning</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Synchronizing scheme for parallel operation of Generator with Grid</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span>Bus transfer (Independent, Manual, Auto) & Fast Bus Transfer (FBT: 2 Incomer + 1 Bus-Coupler)</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs">
+                        <span class="text-apple-muted">Page 3 Circle</span>
+                        <button onclick="openLightbox(2)" class="text-apple-blue font-semibold hover:underline">Inspect Cutout →</button>
+                    </div>
+                </div>
+
+                <!-- 05. 24/7 EHV Substation O&M & Critical Spares (Circular Photo: p5_spares / id 7) -->
+                <div data-exp-card="ehv" class="bento-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div onclick="openLightbox(7)" class="circular-lens w-28 h-28 sm:w-32 sm:h-32 cursor-pointer" title="Click to inspect Page 5 Middle Circular Photo">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="7" src="" alt="Critical Switchgear Spares & OEM Diagnostic Interfaces" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px] font-semibold">05 · 24/7 AMC</span>
+                                <div class="text-xs text-apple-muted mt-1">33 / 132 / 220kV EHV</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-apple-ink tracking-tight">
+                            24/7 EHV Substation O&M & Critical Spares
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                            Dedicated 24-hour engineering teams operating 33/132/220kV Extra High Voltage substations under Annual Maintenance Contracts.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-black/5 space-y-2.5 text-xs sm:text-sm text-apple-ink">
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-emerald mt-1 mr-2.5 text-xs"></i><span>Wind EHV AMCs: Enercon (Windworld), Suzlon, Inox Wind & JSW Wind</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-emerald mt-1 mr-2.5 text-xs"></i><span>Refinery & Steel EHV AMCs: Nayara Energy & AM/NS India (33/220kV)</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-emerald mt-1 mr-2.5 text-xs"></i><span>Stock of essential critical spares for immediate breakdown resolution</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-emerald mt-1 mr-2.5 text-xs"></i><span>Supply of consumable spares and new HT/LT Panels & Equipment</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs">
+                        <span class="text-apple-muted">Page 5 Middle Circle</span>
+                        <button onclick="openLightbox(7)" class="text-apple-blue font-semibold hover:underline">Inspect Cutout →</button>
+                    </div>
+                </div>
+
+                <!-- 06. Technical Manpower Outsourcing & FAT (Circular Photo: p6_fat / id 10) -->
+                <div data-exp-card="manpower" class="bento-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div onclick="openLightbox(10)" class="circular-lens w-28 h-28 sm:w-32 sm:h-32 cursor-pointer" title="Click to inspect Page 6 Bottom Circular Photo">
+                                <div class="circular-lens-inner">
+                                    <img data-pdf-photo="10" src="" alt="Factory Acceptance Testing Engineer" class="pdf-photo-el">
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="inline-block px-3 py-1 rounded-full bg-apple-canvas text-apple-ink font-mono text-[11px] font-semibold">06 · Manpower</span>
+                                <div class="text-xs text-apple-muted mt-1">FAT & Panel Wiring</div>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-apple-ink tracking-tight">
+                            Technical Manpower Outsourcing & FAT
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                            Augment your project teams with reliable, highly trained electrical professionals without increasing permanent headcount.
+                        </p>
+                        <ul class="mt-5 pt-5 border-t border-black/5 space-y-2.5 text-xs sm:text-sm text-apple-ink">
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span><strong>Factory Acceptance Testing (FAT):</strong> Experienced engineers & technicians to execute and validate comprehensive FAT procedures</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span><strong>Panel Assembly & Wiring:</strong> Skilled manpower for high-quality assembly and intricate wiring of control & power panels</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-circle-check text-apple-blue mt-1 mr-2.5 text-xs"></i><span><strong>Specialized Engineering Activities:</strong> Technical resources for project-specific commissioning tasks</span></li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs">
+                        <span class="text-apple-muted">Page 6 Bottom Circle</span>
+                        <button onclick="openLightbox(10)" class="text-apple-blue font-semibold hover:underline">Inspect Cutout →</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 04: 62-MEMBER WORKFORCE BREAKDOWN — MINIMALIST APPLE SPEC GRID (Page 5)
+    ================================================================== -->
+    <section id="workforce" class="py-20 px-4 sm:px-6 bg-white border-b border-black/5">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-12">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-apple-blue tracking-tight">Team Collaboration & Adaptability · Page 5</p>
+                    <h2 class="section-headline text-apple-ink mt-2">
+                        62 certified specialists. Ready for round-the-clock deployment.
+                    </h2>
+                </div>
+                <!-- Two Circular Cutouts from Page 5 & Page 6 Wiring -->
+                <div class="flex items-center space-x-4">
+                    <div onclick="openLightbox(6)" class="circular-lens w-24 h-24 cursor-pointer" title="Page 5 Top Circle">
+                        <div class="circular-lens-inner">
+                            <img data-pdf-photo="6" src="" alt="Engineers Team" class="pdf-photo-el">
+                        </div>
+                    </div>
+                    <div onclick="openLightbox(9)" class="circular-lens w-24 h-24 cursor-pointer" title="Page 6 Middle Circle - Panel Wiring">
+                        <div class="circular-lens-inner">
+                            <img data-pdf-photo="9" src="" alt="Intricate Control Panel Wiring" class="pdf-photo-el">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Column Apple Spec Strip for the 62 Personnel -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-blue">33</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">ITI Electricians</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">Field Execution</div>
+                </div>
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-ink">10</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">Electrical Engineers</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">Testing & Relay Logic</div>
+                </div>
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-ink">05</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">Electrical Supervisors</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">Statutory Safety</div>
+                </div>
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-ink">04</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">Service Technicians</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">Breaker Overhaul</div>
+                </div>
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-ink">04</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">Line Technical</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">Switchyard & Lines</div>
+                </div>
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-blue">03</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">Service Eng. (SWGR)</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">OEM Switchgear</div>
+                </div>
+                <div class="bento-card p-6 bg-apple-canvas/60 text-center col-span-2 sm:col-span-1">
+                    <div class="font-display font-bold text-3xl sm:text-4xl text-apple-emerald">03</div>
+                    <div class="font-semibold text-xs sm:text-sm text-apple-ink mt-2">Licensed Wiremen</div>
+                    <div class="text-[11px] text-apple-muted mt-0.5">Govt. PWD License</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 05: APPLE PRO DARK SECTION — 25 CALIBRATED TESTING EQUIPMENTS (Page 7)
+    ================================================================== -->
+    <section id="test-lab" class="py-24 sm:py-32 px-4 sm:px-6 bg-apple-obsidian text-white">
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Header + 3 Circular Dark-Mode Cutouts (p7_omicron, p7_hv, p2_panel) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+                <div class="lg:col-span-7">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-sky-400 text-xs font-semibold mb-4">
+                        Overview of Testing Equipments · Brochure Page 7
+                    </span>
+                    <h2 class="section-headline text-white">
+                        25 calibrated instrument lines. Diagnostic certainty built in.
+                    </h2>
+                    <p class="mt-4 text-sm sm:text-base text-white/65 leading-relaxed max-w-2xl">
+                        Utilized during the Erection, Commissioning, Overhauling & Maintenance of HT & LT Switchgears. Every piece of equipment is calibrated according to its serviceable period to maintain the integrity of your power distribution systems.
+                    </p>
+                </div>
+
+                <!-- 3 Circular Photo Lenses in Dark Mode -->
+                <div class="lg:col-span-5 flex items-center justify-center lg:justify-end gap-5">
+                    <div onclick="openLightbox(11)" class="group cursor-pointer text-center">
+                        <div class="circular-lens circular-lens-dark w-28 h-28 sm:w-32 sm:h-32">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="11" src="" alt="Page 7 Top Circle - Injection Kits" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="block mt-2 text-[11px] text-white/70 group-hover:text-sky-400">Injection Bench</span>
+                    </div>
+                    <div onclick="openLightbox(12)" class="group cursor-pointer text-center">
+                        <div class="circular-lens circular-lens-dark w-28 h-28 sm:w-32 sm:h-32">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="12" src="" alt="Page 7 Middle Circle - 35kV HV Setup" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="block mt-2 text-[11px] text-white/70 group-hover:text-sky-400">35kV Hi-Pot Kit</span>
+                    </div>
+                    <div onclick="openLightbox(1)" class="group cursor-pointer text-center hidden sm:block">
+                        <div class="circular-lens circular-lens-dark w-28 h-28 sm:w-32 sm:h-32">
+                            <div class="circular-lens-inner">
+                                <img data-pdf-photo="1" src="" alt="Page 2 Bottom Circle - Control Panel" class="pdf-photo-el">
+                            </div>
+                        </div>
+                        <span class="block mt-2 text-[11px] text-white/70 group-hover:text-sky-400">CRP Diagnostics</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dark Mode Search & Category Pill Filter -->
+            <div class="p-3 rounded-3xl bg-apple-darkCard border border-white/10 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-white/40 text-xs"></i>
+                    <input 
+                        type="text" 
+                        id="equipmentSearch" 
+                        oninput="renderEquipment()" 
+                        placeholder="Search 25 calibrated instruments (VIDAR, 100 kV BDV, Megger 5KV, Sentron WL, Ekip)..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-white placeholder-white/40 focus:outline-none focus:border-sky-400"
+                    >
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="setEquipmentFilter('all')" data-eq-cat="all" class="eq-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-apple-blue text-white transition">All 25 Kits</button>
+                    <button onclick="setEquipmentFilter('Switchgear & Breaker')" data-eq-cat="Switchgear & Breaker" class="eq-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-white/75 hover:bg-white/10 transition">Breaker & Timing</button>
+                    <button onclick="setEquipmentFilter('Relay & Injection')" data-eq-cat="Relay & Injection" class="eq-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-white/75 hover:bg-white/10 transition">Injection & Relay</button>
+                    <button onclick="setEquipmentFilter('Transformer & Oil')" data-eq-cat="Transformer & Oil" class="eq-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-white/75 hover:bg-white/10 transition">Transformer & Oil</button>
+                    <button onclick="setEquipmentFilter('Insulation & HV')" data-eq-cat="Insulation & HV" class="eq-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-white/75 hover:bg-white/10 transition">Insulation & HV</button>
+                    <button onclick="setEquipmentFilter('Meters & OEM Kits')" data-eq-cat="Meters & OEM Kits" class="eq-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/5 text-white/75 hover:bg-white/10 transition">OEM & Diagnostic</button>
+                </div>
+            </div>
+
+            <!-- 25 Equipment Dark Bento Grid -->
+            <div id="equipmentContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                <!-- Populated dynamically by script.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 06: CIRCULAR FIELD GALLERY — ALL 14 BROCHURE PHOTOGRAPHS IN 1:1 ROUND LENSES
+    ================================================================== -->
+    <section id="gallery" class="py-24 sm:py-32 px-4 sm:px-6 bg-apple-canvas border-b border-black/5">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+                <div class="max-w-3xl">
+                    <p class="text-sm font-semibold text-apple-blue tracking-tight">Circular Optical Archive · Brochure Pages 2 to 9</p>
+                    <h2 class="section-headline text-apple-ink mt-2">
+                        All 14 circular brochure photographs. Fitted to perfection.
+                    </h2>
+                    <p class="text-sm sm:text-base text-apple-muted mt-3">
+                        Because every photograph in your PDF brochure is framed in a circle, each cutout below uses a strict 1:1 circular aperture (`border-radius: 50%`) with radial edge-masking so it fits seamlessly without any rectangular corners. Click any circle to inspect or fine-tune its crop.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <label class="cursor-pointer px-5 py-2.5 btn-apple-blue text-xs inline-flex items-center">
+                        <i class="fa-solid fa-file-pdf mr-2"></i>
+                        <span>Load Raw Circular Photos from PDF</span>
+                        <input type="file" accept="application/pdf" onchange="extractPhotosFromPDF(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- 14 Circular Lenses Grid -->
+            <div id="fullPhotoArchiveGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically by script.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 07: 28 ENTERPRISE CLIENT REFERENCES (Page 8)
+    ================================================================== -->
+    <section id="clients" class="py-24 sm:py-28 px-4 sm:px-6 bg-white border-b border-black/5">
+        <div class="max-w-6xl mx-auto">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold text-apple-blue tracking-tight">Client References · Brochure Page 8</p>
+                    <h2 class="section-headline text-apple-ink mt-2">
+                        Trusted by India’s leading utilities and heavy industries.
+                    </h2>
+                </div>
+
+                <!-- Apple Pill Filter -->
+                <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-apple-canvas">
+                    <button onclick="filterClients('all')" class="client-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-apple-ink shadow-sm transition">All 28 Clients</button>
+                    <button onclick="filterClients('Power & Utilities')" class="client-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">State Utilities</button>
+                    <button onclick="filterClients('Wind & Renewables')" class="client-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">Wind & Renewables</button>
+                    <button onclick="filterClients('Steel, Oil & Heavy Ind.')" class="client-tab px-4 py-1.5 rounded-full text-xs font-semibold text-apple-muted hover:text-apple-ink transition">Steel, Oil & Industry</button>
+                </div>
+            </div>
+
+            <!-- 28 Clients Minimalist Apple Grid -->
+            <div id="clientGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5">
+                <!-- Populated dynamically by script.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 08: STATUTORY REGISTRATIONS & NASHIK LOCATIONS (Pages 1 & 9)
+    ================================================================== -->
+    <section id="contact" class="py-24 sm:py-28 px-4 sm:px-6 bg-apple-canvas">
+        <div class="max-w-6xl mx-auto space-y-12">
+
+            <!-- Statutory Compliance Bento Card (Page 9) -->
+            <div class="bento-card p-8 sm:p-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-7 mb-7 border-b border-black/5">
+                    <div>
+                        <p class="text-xs font-semibold text-apple-blue uppercase tracking-wider">Statutory Licenses & Registrations · Page 9</p>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-apple-ink mt-1 tracking-tight">
+                            Verified Government & Corporate Credentials
+                        </h3>
+                        <p class="text-xs sm:text-sm text-apple-muted mt-1">
+                            Click any registration card to copy the exact credential number for vendor onboarding.
+                        </p>
+                    </div>
+                    <button onclick="copyAllRegistrations()" class="self-start md:self-auto px-5 py-2.5 btn-apple-secondary text-xs font-semibold inline-flex items-center">
+                        <i class="fa-regular fa-copy mr-2 text-apple-blue"></i>
+                        <span>Copy All 8 Credentials</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="copyText('MC-13897', 'Govt. Licensed Electrical Contractor')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>Govt. Electrical Contractor</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-lg text-apple-ink mt-1">MC-13897</div>
+                    </div>
+                    <div onclick="copyText('MS-32857', 'Licensed Electrical Supervisor')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>Electrical Supervisor Lic.</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-lg text-apple-ink mt-1">MS-32857</div>
+                    </div>
+                    <div onclick="copyText('AHJPP2285JST001', 'GST Registration No.')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>GST Registration No.</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-base text-apple-ink mt-1">AHJPP2285JST001</div>
+                    </div>
+                    <div onclick="copyText('AHJPP2285J', 'PAN Number')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>Permanent Account No. (PAN)</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-lg text-apple-ink mt-1">AHJPP2285J</div>
+                    </div>
+                    <div onclick="copyText('UDYAM-MH-23-0101319', 'Udyam Registration No.')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>Udyam Registration No.</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-sm text-apple-ink mt-1">UDYAM-MH-23-0101319</div>
+                    </div>
+                    <div onclick="copyText('MH/54199', 'P.F. Registration No.')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>P.F. Registration No.</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-lg text-apple-ink mt-1">MH/54199</div>
+                    </div>
+                    <div onclick="copyText('36000045640000905', 'ESIC Code')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>ESIC Code</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-sm sm:text-base text-apple-ink mt-1">36000045640000905</div>
+                    </div>
+                    <div onclick="copyText('3013/4', 'Shop Act Reg. No.')" class="cursor-pointer p-4 rounded-2xl bg-apple-canvas/70 hover:bg-apple-blueLight/50 border border-black/5 transition group">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-apple-muted">
+                            <span>Shop Act Reg. No.</span>
+                            <i class="fa-regular fa-copy group-hover:text-apple-blue"></i>
+                        </div>
+                        <div class="font-mono font-semibold text-lg text-apple-ink mt-1">3013/4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nashik Locations & Service Dispatch Bento Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+
+                <!-- Left 5 Cols: Head Office & MIDC Ambad Works -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+                    <div class="bento-card p-7">
+                        <span class="text-xs font-semibold text-apple-blue">Head Office · Nashik</span>
+                        <h4 class="font-display font-bold text-lg text-apple-ink mt-1">Madhur Electricals H.O.</h4>
+                        <p class="text-sm text-apple-muted mt-1 leading-relaxed">
+                            03, Samrat Apt., Ashwin Nagar, Nashik 422009, Maharashtra, India
+                        </p>
+                    </div>
+
+                    <div class="bento-card p-7">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-apple-emerald">Testing Works & Workshop</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">MIDC Ambad</span>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-apple-ink mt-1">Madhur Electricals Works</h4>
+                        <p class="text-sm text-apple-muted mt-1 leading-relaxed">
+                            C-3/1, near SIEMENS Ltd., MIDC AMBAD, Nashik 422010, Maharashtra, India
+                        </p>
+                        <a href="https://maps.app.goo.gl/6EdewJwR6XMNqk839" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center text-xs font-semibold text-apple-blue hover:underline">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i>
+                            <span>Open in Google Maps ↗</span>
+                        </a>
+                    </div>
+
+                    <div class="bento-card p-7 bg-apple-ink text-white">
+                        <span class="text-xs font-semibold text-sky-400">24/7 Direct Engineering Desk</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3 text-sm font-medium">
+                            <a href="tel:+919881100748" class="p-3 rounded-2xl bg-white/10 hover:bg-apple-blue transition flex items-center">
+                                <i class="fa-solid fa-phone mr-2.5 text-xs text-sky-400"></i> +91 98811 00748
+                            </a>
+                            <a href="tel:+917888033662" class="p-3 rounded-2xl bg-white/10 hover:bg-apple-blue transition flex items-center">
+                                <i class="fa-solid fa-phone mr-2.5 text-xs text-sky-400"></i> +91 78880 33662
+                            </a>
+                        </div>
+                        <a href="mailto:madhurelectricals1@gmail.com" class="mt-3 inline-flex items-center text-xs sm:text-sm text-white/80 hover:text-white">
+                            <i class="fa-regular fa-envelope mr-2 text-sky-400"></i> madhurelectricals1@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Minimalist Apple Service Request Form -->
+                <div class="lg:col-span-7 bento-card p-8 sm:p-10">
+                    <span class="text-xs font-semibold text-apple-blue">Schedule Testing, Commissioning or AMC</span>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-apple-ink mt-1 tracking-tight">
+                        Connect with our engineering team.
+                    </h3>
+                    <p class="text-xs sm:text-sm text-apple-muted mt-1 mb-6">
+                        Share your substation voltage rating, switchgear or relay OEM, and required testing scope.
+                    </p>
+
+                    <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-apple-ink mb-1.5">Your Name *</label>
+                                <input type="text" id="formName" required placeholder="Eng. R. Kulkarni" class="w-full px-4 py-3 rounded-2xl bg-apple-canvas border border-black/5 text-sm text-apple-ink focus:outline-none focus:border-apple-blue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-apple-ink mb-1.5">Organization / Plant *</label>
+                                <input type="text" id="formCompany" required placeholder="Company or Substation Name" class="w-full px-4 py-3 rounded-2xl bg-apple-canvas border border-black/5 text-sm text-apple-ink focus:outline-none focus:border-apple-blue">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-apple-ink mb-1.5">Phone / WhatsApp *</label>
+                                <input type="tel" id="formPhone" required placeholder="+91 98XXXXXXXX" class="w-full px-4 py-3 rounded-2xl bg-apple-canvas border border-black/5 text-sm text-apple-ink focus:outline-none focus:border-apple-blue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-apple-ink mb-1.5">Service Requirement *</label>
+                                <select id="formService" class="w-full px-4 py-3 rounded-2xl bg-apple-canvas border border-black/5 text-sm text-apple-ink focus:outline-none focus:border-apple-blue">
+                                    <option>Outdoor EHV/HV Substation Testing (33kV / 132kV / 220kV)</option>
+                                    <option>Indoor HT/LT Switchgear Retrofitting & Overhauling</option>
+                                    <option>Numerical Protection Relay Testing & IEC 61850 Engineering</option>
+                                    <option>24/7 EHV Substation Operation & Maintenance (AMC)</option>
+                                    <option>Transformer Diagnostics & 100kV Oil BDV Testing</option>
+                                    <option>Technical Manpower Outsourcing (FAT & Panel Wiring)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-apple-ink mb-1.5">Project Scope & Equipment Make</label>
+                            <textarea id="formMessage" rows="3" placeholder="Specify breaker/relay make (Siemens, ABB, Schneider, L&T, etc.), voltage level, or schedule..." class="w-full px-4 py-3 rounded-2xl bg-apple-canvas border border-black/5 text-sm text-apple-ink focus:outline-none focus:border-apple-blue"></textarea>
+                        </div>
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+                            <button type="submit" class="px-8 py-3.5 btn-apple-blue text-sm">
+                                Send Engineering Inquiry
+                            </button>
+                            <span class="text-xs text-apple-muted font-medium">Our Promise: Service · Price · Quality · Experience</span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =================================================================
+         MINIMALIST APPLE FOOTER
+    ================================================================== -->
+    <footer class="bg-white border-t border-black/5 py-10 px-4 sm:px-6 text-xs text-apple-muted">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-7 h-7 rounded-full bg-apple-ink text-white font-display font-bold text-[11px] flex items-center justify-center">ME</div>
+                <span>Copyright © 1999–2026 <strong class="text-apple-ink">Madhur Electricals (Consultants & Engineers)</strong> · Nashik, Maharashtra.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <button onclick="openPhotoSyncModal()" class="text-apple-blue hover:underline font-medium">
+                    Sync PDF Circular Photos
+                </button>
+                <span>·</span>
+                <button onclick="openDownloadModal()" class="text-apple-ink hover:text-apple-blue font-semibold">
+                    Download 3 Files (index.html, style.css, script.js)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         MODAL 1: CIRCULAR PHOTO LIGHTBOX & INTERACTIVE CIRCULAR CROP TUNER
+    ================================================================== -->
+    <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bento-card max-w-xl w-full p-7 sm:p-9 relative bg-white text-center">
+            <button onclick="closeLightbox()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-apple-canvas text-apple-ink hover:bg-apple-ink hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-xs font-semibold text-apple-blue uppercase tracking-wider" id="lightboxMeta">
+                PDF PAGE 02 · CIRCULAR CUTOUT
+            </div>
+            <h3 class="font-display font-bold text-2xl text-apple-ink mt-1" id="lightboxTitle">
+                Circular Cutout Preview
+            </h3>
+            <p class="text-xs sm:text-sm text-apple-muted mt-1 mb-6" id="lightboxCaption">
+                Caption
+            </p>
+
+            <!-- Large 1:1 Circular Cutout Preview -->
+            <div class="flex justify-center my-4">
+                <div class="circular-lens w-64 h-64 sm:w-72 sm:h-72">
+                    <div class="circular-lens-inner">
+                        <img id="lightboxImg" src="" alt="Circular Brochure Cutout">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Circular Crop Fine-Tuner -->
+            <div class="mt-6 p-4 rounded-2xl bg-apple-canvas border border-black/5 text-left">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-xs font-semibold text-apple-ink">Circular Cutout Fine-Tuner</span>
+                    <span class="text-[11px] text-apple-muted">Adjust position or zoom radius</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs font-medium">
+                    <button onclick="nudgeCurrentPhoto(0, -0.015, 0, 0)" class="px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-apple-blue">↑ Up</button>
+                    <button onclick="nudgeCurrentPhoto(0, 0.015, 0, 0)" class="px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-apple-blue">↓ Down</button>
+                    <button onclick="nudgeCurrentPhoto(-0.015, 0, 0, 0)" class="px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-apple-blue">← Left</button>
+                    <button onclick="nudgeCurrentPhoto(0.015, 0, 0, 0)" class="px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-apple-blue">→ Right</button>
+                    <button onclick="nudgeCurrentPhoto(0.01, 0.01, -0.02, -0.02)" class="px-3 py-1.5 rounded-full bg-apple-blue text-white">+ Tighten Circle</button>
+                    <button onclick="nudgeCurrentPhoto(-0.01, -0.01, 0.02, 0.02)" class="px-3 py-1.5 rounded-full bg-white border border-black/10 hover:border-apple-blue">- Expand Circle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL 2: 1-CLICK PDF CIRCULAR PHOTO EXTRACTOR
+    ================================================================== -->
+    <div id="photoSyncModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bento-card max-w-lg w-full p-7 sm:p-9 relative bg-white">
+            <button onclick="closePhotoSyncModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-apple-canvas text-apple-ink flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs font-semibold text-apple-blue uppercase tracking-wider">True Circular PDF Masking Engine</span>
+            <h3 class="font-display font-bold text-2xl text-apple-ink mt-1">
+                Sync All 14 Circular PDF Photos
+            </h3>
+            <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                Select or drop <code class="px-1.5 py-0.5 rounded bg-apple-canvas font-mono text-xs text-apple-ink">Madhur Electricals Profile 1 (1).pdf</code> below. The extractor renders Pages 2–9 at <strong class="text-apple-ink">3× Retina scale</strong> and applies a <strong class="text-apple-ink">radial circular mask (`ctx.arc`)</strong> to each photo so the dark PDF page corners are completely removed and every photo fits its circular frame edge-to-edge.
+            </p>
+
+            <label class="mt-6 block border-2 border-dashed border-apple-blue/40 hover:border-apple-blue rounded-3xl p-7 text-center cursor-pointer bg-apple-blueLight/30 hover:bg-apple-blueLight/60 transition">
+                <div class="w-12 h-12 rounded-full bg-apple-blue text-white flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-file-pdf text-lg"></i>
+                </div>
+                <span class="block font-display font-semibold text-sm text-apple-ink">Select "Madhur Electricals Profile 1 (1).pdf"</span>
+                <span class="block text-xs text-apple-muted mt-1">Or drag and drop the PDF file anywhere on the screen</span>
+                <input type="file" accept="application/pdf" onchange="extractPhotosFromPDF(event)" class="hidden">
+            </label>
+
+            <div id="pdfExtractStatus" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between font-medium">
+                <span id="pdfExtractText">Extracting circular cutouts...</span>
+                <span id="pdfExtractPct" class="font-bold">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL 3: 3-FILE EXPORTER (index.html, style.css, script.js)
+    ================================================================== -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bento-card max-w-2xl w-full p-7 sm:p-9 relative bg-white">
+            <button onclick="closeDownloadModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-apple-canvas text-apple-ink flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs font-semibold text-apple-blue uppercase tracking-wider">3-File Production Code Bundle</span>
+            <h3 class="font-display font-bold text-2xl text-apple-ink mt-1">
+                Download <code class="font-mono text-lg">index.html</code>, <code class="font-mono text-lg">style.css</code> & <code class="font-mono text-lg">script.js</code>
+            </h3>
+            <p class="text-xs sm:text-sm text-apple-muted mt-2 leading-relaxed">
+                Download the complete Apple-minimalist website cleanly separated into 3 standard files. All 14 circular brochure photos (including raw circular bitmaps synced from your PDF) are embedded inside <code class="font-mono text-xs text-apple-ink">script.js</code>.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+                <div class="p-5 rounded-2xl bg-apple-canvas flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] font-semibold text-apple-blue">01 · HTML</span>
+                        <h4 class="font-mono font-bold text-base text-apple-ink mt-1">index.html</h4>
+                        <p class="text-xs text-apple-muted mt-1">Clean semantic markup linked to external CSS & JS.</p>
+                    </div>
+                    <button onclick="downloadSingleFile('index.html')" class="mt-4 w-full py-2 btn-apple-outline text-xs">
+                        Download index.html
+                    </button>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-apple-canvas flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] font-semibold text-apple-blue">02 · CSS</span>
+                        <h4 class="font-mono font-bold text-base text-apple-ink mt-1">style.css</h4>
+                        <p class="text-xs text-apple-muted mt-1">Apple frosted glass, bento cards & circular lens rules.</p>
+                    </div>
+                    <button onclick="downloadSingleFile('style.css')" class="mt-4 w-full py-2 btn-apple-outline text-xs">
+                        Download style.css
+                    </button>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-apple-canvas flex flex-col justify-between">
+                    <div>
+                        <span class="font-mono text-[10px] font-semibold text-apple-blue">03 · JAVASCRIPT</span>
+                        <h4 class="font-mono font-bold text-base text-apple-ink mt-1">script.js</h4>
+                        <p class="text-xs text-apple-muted mt-1">14 circular photos, 25 test kits, 28 clients & PDF engine.</p>
+                    </div>
+                    <button onclick="downloadSingleFile('script.js')" class="mt-4 w-full py-2 btn-apple-outline text-xs">
+                        Download script.js
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="downloadAllThreeFiles()" class="w-full py-4 btn-apple-blue text-sm font-semibold flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-download"></i>
+                <span>Download All 3 Files Together (index.html + style.css + script.js)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-apple-ink text-white px-5 py-3.5 rounded-full shadow-2xl border border-white/15 text-xs font-medium flex items-center space-x-2.5">
+        <span class="w-2 h-2 rounded-full bg-apple-blue"></span>
+        <span id="toastMsg">Ready</span>
+    </div>
+
+    <!-- =================================================================
+         APPLICATION LOGIC (Exported cleanly into script.js)
+    ================================================================== -->
+    <script id="appScript" src="script.js"></script>
+</body>
+</html>
